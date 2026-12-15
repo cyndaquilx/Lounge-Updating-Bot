@@ -41,6 +41,10 @@ class Tables(commands.Cog):
         lb = get_leaderboard(ctx)
         
         tier = tier.upper()
+        if lb.name == "mk7" and tier == "32T":
+            gps_per_mogi = 8
+        else:
+            gps_per_mogi = lb.gps_per_mogi
         if tier not in lb.tier_results_channels.keys():
             await ctx.send(f"Your tier is not valid. Correct tiers are: {list(lb.tier_results_channels.keys())}")
             return
@@ -61,7 +65,7 @@ class Tables(commands.Cog):
                 gp_scores.append(gp_score)
             # if there's only 1 gp per mogi for our lb,
             # just return the total sum
-            if lb.gps_per_mogi == 1:
+            if gps_per_mogi == 1:
                 return [sum(gp_scores)]
             return gp_scores
 
@@ -96,7 +100,7 @@ class Tables(commands.Cog):
             names.append(" ".join(newline[0:len(newline)-1]))
             gps = newline[len(newline)-1]
             gp_scores = get_gps(gps)
-            if len(gp_scores) != lb.gps_per_mogi:
+            if len(gp_scores) != gps_per_mogi:
                 await ctx.send(f"One of your submitted scores has {len(gp_scores)} GPs but this leaderboard requires {lb.gps_per_mogi} GPs.")
                 return
             scores.append(gp_scores)
