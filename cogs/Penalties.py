@@ -131,6 +131,7 @@ class Penalties(commands.Cog):
     async def add_penalty(self, ctx: commands.Context, lb: LeaderboardConfig, amount:int, tier: str, names: list[str], 
                           reason: str | None, table_id: int | None, is_anonymous=False, num_strikes=0):
         assert ctx.guild is not None
+        await ctx.defer()
         tier = tier.upper()
         if tier not in lb.tier_results_channels.keys():
             await ctx.send(f"Your tier is not valid! Valid tiers are: {list(lb.tier_results_channels.keys())}")
